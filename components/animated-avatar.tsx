@@ -9,7 +9,7 @@ export function AnimatedAvatar() {
 
   return (
     <motion.div
-      className="absolute top-8 left-8 z-20"
+      className="absolute top-3 left-3 z-20 sm:top-8 sm:left-8"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
       whileHover={{ scale: 1.1 }}
@@ -34,7 +34,7 @@ export function AnimatedAvatar() {
 
         {/* Avatar container */}
         <motion.div
-          className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-purple-300/50 bg-gradient-to-br from-purple-900 to-indigo-900"
+          className="relative h-16 w-16 overflow-hidden rounded-full border-4 border-purple-300/50 bg-gradient-to-br from-purple-900 to-indigo-900 sm:h-24 sm:w-24"
           animate={{
             y: [0, -5, 0],
             rotate: [0, 2, -2, 0],

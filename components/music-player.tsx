@@ -88,7 +88,7 @@ export function MusicPlayer() {
 
   return (
     <motion.div
-      className="absolute top-6 right-6 z-20"
+      className="absolute top-3 right-3 z-20 sm:top-6 sm:right-6"
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay: 1.5 }}
@@ -97,7 +97,7 @@ export function MusicPlayer() {
       <motion.div
         className="relative"
         animate={{
-          width: isExpanded ? "280px" : "60px",
+          width: isExpanded ? "min(280px, calc(100vw - 2.5rem))" : "60px",
           height: isExpanded ? "320px" : "60px",
         }}
         transition={{ duration: 0.4, ease: "easeInOut" }}

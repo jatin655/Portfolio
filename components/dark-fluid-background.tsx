@@ -179,11 +179,12 @@ export function DarkFluidBackground() {
       ASTRONAUTS.forEach((a, idx) => {
         const floatY = Math.sin(t * 0.008 + idx * 2) * 12
         const floatX = Math.cos(t * 0.008 + idx * 2) * 8
+        const astronautSize = canvas.width < 640 ? a.size * 0.55 : a.size
         drawAstronaut(
           ctx,
           canvas.width * a.x + floatX,
           canvas.height * a.y + floatY,
-          Math.min(canvas.width, canvas.height) * a.size,
+          Math.min(canvas.width, canvas.height) * astronautSize,
           a.angle + Math.sin(t * 0.006 + idx) * 4,
           a.flip
         )

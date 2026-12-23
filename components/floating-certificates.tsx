@@ -28,7 +28,7 @@ export function FloatingCertificates({ certificates }: FloatingCertificatesProps
   const [hovered, setHovered] = useState<string | null>(null)
 
   return (
-    <div ref={sectionRef} className="relative min-h-screen bg-black overflow-hidden py-16 px-4">
+    <div ref={sectionRef} className="relative min-h-screen overflow-hidden bg-black px-3 py-12 sm:px-4 sm:py-16">
       {/* Simple animated border glow */}
       <motion.div
         className="absolute inset-0 pointer-events-none"
@@ -43,7 +43,7 @@ export function FloatingCertificates({ certificates }: FloatingCertificatesProps
       {/* Section Title */}
       <div className="text-center mb-12 z-10 relative">
         <h2
-          className="text-3xl md:text-4xl font-bold mb-2"
+          className="mb-2 text-2xl font-bold sm:text-3xl md:text-4xl"
           style={{
             color: "#f0f",
             textShadow: "0 0 12px #f0f, 0 0 24px #0ff",
@@ -56,7 +56,7 @@ export function FloatingCertificates({ certificates }: FloatingCertificatesProps
       </div>
 
       {/* Lightweight Cyber Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto z-10 relative">
+      <div className="relative z-10 mx-auto grid max-w-4xl grid-cols-1 gap-5 sm:gap-8 md:grid-cols-2">
         {certificates.map((cert, i) => {
           const color = cyberColors[i % cyberColors.length]
           return (
@@ -71,7 +71,7 @@ export function FloatingCertificates({ certificates }: FloatingCertificatesProps
               onMouseLeave={() => setHovered(null)}
             >
               <Card
-                className="p-6 rounded-xl border-2 shadow-lg transition-all duration-300"
+                className="rounded-xl border-2 p-4 shadow-lg transition-all duration-300 sm:p-6"
                 style={{
                   borderColor: hovered === cert.id ? color.border : "#222",
                   background: color.bg,
@@ -131,7 +131,7 @@ export function FloatingCertificates({ certificates }: FloatingCertificatesProps
                   </div>
                 </div>
                 <h3
-                  className="text-xl font-bold mb-2"
+                  className="mb-2 text-lg font-bold sm:text-xl"
                   style={{
                     color: color.border,
                     textShadow: `0 0 8px ${color.glow}`,

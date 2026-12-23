@@ -16,6 +16,7 @@ import { FloatingCertificates } from "@/components/floating-certificates"
 import { FluidContact } from "@/components/fluid-contact"
 import { IntroAnimation } from "@/components/intro-animation"
 import { MusicPlayer } from "@/components/music-player"
+import { MusicPlayerArrow } from "@/components/music-player-arrow"
 import { SpaceshipLaptop } from "@/components/spaceship-laptop"
 import { Button } from "@/components/ui/button"
 import { AnimatePresence, motion, useScroll } from "framer-motion"
@@ -150,7 +151,7 @@ export default function Portfolio() {
         {showScrollTop && (
           <motion.button
             key="scroll-top"
-            className="fixed bottom-8 right-8 z-[100] w-14 h-14 rounded-full bg-gradient-to-br from-purple-700 via-cyan-600 to-blue-700 shadow-xl flex items-center justify-center border-2 border-white/20"
+            className="fixed bottom-4 right-4 z-[100] h-11 w-11 rounded-full bg-gradient-to-br from-purple-700 via-cyan-600 to-blue-700 shadow-xl flex items-center justify-center border-2 border-white/20 sm:bottom-8 sm:right-8 sm:h-14 sm:w-14"
             initial={{ opacity: 0, scale: 0.7, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.7, y: 40 }}
@@ -170,15 +171,15 @@ export default function Portfolio() {
                 ease: "easeInOut",
               }}
             >
-              <ChevronUp className="w-8 h-8 text-white drop-shadow-lg" />
+              <ChevronUp className="h-6 w-6 text-white drop-shadow-lg sm:h-8 sm:w-8" />
             </motion.div>
           </motion.button>
         )}
       </AnimatePresence>
 
-      <div className="relative z-10 min-h-screen flex items-center justify-center p-2 md:p-4">
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-1.5 sm:p-2 md:p-4">
         <motion.div
-          className="w-full max-w-4xl bg-black/80 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden border border-purple-500/30"
+          className="w-full max-w-4xl bg-black/80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden border border-purple-500/30"
           initial={{ opacity: 0, scale: 0.9, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -190,10 +191,10 @@ export default function Portfolio() {
             animate={{ y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="px-6 lg:px-8">
-              <div className="flex justify-between items-center h-16">
+            <div className="px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-center h-14 sm:h-16">
                 <motion.div
-                  className="font-bold text-xl text-white"
+                  className="max-w-[70%] truncate font-bold text-base text-white sm:text-xl"
                   whileHover={{ scale: 1.05 }}
                   style={{
                     textShadow: "0 0 10px rgba(139, 92, 246, 0.8)",
@@ -224,7 +225,8 @@ export default function Portfolio() {
                 </div>
                 {/* Mobile Menu Button */}
                 <motion.button
-                  className="md:hidden p-2 text-white"
+                  className="md:hidden min-h-11 min-w-11 p-2 text-white"
+                  aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -263,14 +265,14 @@ export default function Portfolio() {
           {/* Portfolio Content */}
           <div className="relative">
             {/* Hero Section */}
-            <section id="home" className="h-[60vh] relative overflow-hidden">
+            <section id="home" className="relative min-h-[68vh] overflow-hidden sm:h-[60vh] sm:min-h-0">
               <DarkFluidBackground />
               <AnimatedAvatar />
               <MusicPlayer />
-              <div className="relative z-10 h-full flex items-center justify-center px-6">
+              <div className="relative z-10 flex h-full min-h-[68vh] items-center justify-center px-4 pt-24 pb-10 sm:min-h-0 sm:px-6 sm:pt-0 sm:pb-0">
                 <div className="text-center">
                   <motion.h1
-                    className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3"
+                    className="mb-3 text-2xl font-bold text-white sm:text-3xl md:text-4xl lg:text-5xl"
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
@@ -303,7 +305,7 @@ export default function Portfolio() {
                   >
                     <Button
                       size="lg"
-                      className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 py-3 rounded-full border border-blue-400/50 transition-all duration-300"
+                      className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-5 py-3 text-sm rounded-full border border-blue-400/50 transition-all duration-300 sm:px-8 sm:text-base"
                       onClick={() => scrollToSection("about")}
                       style={{
                         boxShadow: "0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(123, 104, 238, 0.3)",
@@ -363,7 +365,7 @@ export default function Portfolio() {
                   viewport={{ once: true }}
                 >
                   <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 text-center">About Me</h2>
-                  <p className="text-lg text-gray-300 leading-relaxed text-center max-w-3xl mx-auto">
+                  <p className="text-base text-gray-300 leading-relaxed text-center max-w-3xl mx-auto sm:text-lg">
                     {portfolioData.personal.summary}
                   </p>
                 </motion.div>
@@ -371,10 +373,10 @@ export default function Portfolio() {
             </section>
 
             {/* Skills Section */}
-            <section id="skills" className="py-16 px-4 lg:px-6 bg-gray-900/50">
+            <section id="skills" className="py-12 px-4 sm:py-16 lg:px-6 bg-gray-900/50">
               <div className="w-full mx-auto">
                 <motion.h2
-                  className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-16 text-center"
+                  className="mb-8 text-center text-2xl font-bold text-white sm:mb-16 md:text-3xl lg:text-4xl"
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8 }}
@@ -400,6 +402,8 @@ export default function Portfolio() {
             <section id="contact">
               <FluidContact personalData={portfolioData.personal} />
             </section>
+
+            <MusicPlayerArrow />
           </div>
         </motion.div>
       </div>

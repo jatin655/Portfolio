@@ -7,7 +7,8 @@ import { useState } from "react"
 interface EducationData {
   bachelor: {
     degree: string
-    school: string
+    school?: string
+    institution?: string
     year: string
     gpa: string
   }
@@ -76,7 +77,7 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
   }
 
   return (
-    <div className="relative min-h-[60vh] bg-gradient-to-br from-[#1e2340] via-[#232b4d] to-[#1a1d2e] py-12 px-4 lg:px-6 overflow-hidden">
+    <div className="relative min-h-[60vh] overflow-hidden bg-gradient-to-br from-[#1e2340] via-[#232b4d] to-[#1a1d2e] px-3 py-10 sm:px-4 sm:py-12 lg:px-6">
       {/* Magical floating orbs */}
       <motion.div
         className="absolute top-10 left-10 w-24 h-24 rounded-full bg-blue-400/30 blur-2xl pointer-events-none"
@@ -98,7 +99,7 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
 
       {/* Section Title */}
       <motion.h2
-        className="text-3xl md:text-4xl font-bold text-center mb-10"
+        className="mb-8 text-center text-2xl font-bold sm:mb-10 sm:text-3xl md:text-4xl"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
@@ -116,7 +117,7 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
       </motion.h2>
 
       {/* Tab Navigation */}
-      <div className="flex justify-center mb-8 z-10 relative">
+      <div className="relative z-10 mb-8 flex flex-wrap justify-center gap-2">
         {(["bachelor", "diploma"] as const).map((tab) => {
           const isActive = activeTab === tab
           const details = educationDetails[tab]
@@ -124,7 +125,7 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
           return (
             <motion.button
               key={tab}
-              className={`px-7 py-2 rounded-full mx-2 flex items-center space-x-2 transition-all shadow-lg border border-transparent ${
+              className={`flex items-center space-x-2 rounded-full border border-transparent px-4 py-2 text-sm shadow-lg transition-all sm:px-7 sm:text-base ${
                 isActive
                   ? "bg-gradient-to-r from-purple-500/80 to-cyan-400/80 text-white font-semibold border-purple-400/40 scale-105"
                   : "bg-black/40 text-gray-300 hover:bg-purple-400/10"
@@ -159,11 +160,11 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -40, scale: 0.98 }}
                 transition={{ duration: 0.5, type: "spring" }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-8"
+                className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-8"
               >
                 {/* Card */}
                 <motion.div
-                  className="md:col-span-2 bg-gradient-to-br from-[#232b4d]/80 to-[#1e2340]/80 rounded-xl p-8 border border-purple-400/20 shadow-2xl relative overflow-hidden"
+                  className="relative overflow-hidden rounded-xl border border-purple-400/20 bg-gradient-to-br from-[#232b4d]/80 to-[#1e2340]/80 p-5 shadow-2xl sm:p-8 md:col-span-2"
                   initial={{ boxShadow: "0 0 0 #000" }}
                   animate={{
                     boxShadow:
@@ -201,13 +202,13 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
                       />
                     </div>
                   </div>
-                  <h4 className="text-2xl font-bold text-white mb-2 drop-shadow-[0_2px_8px_#06B6D4aa]">
+                  <h4 className="mb-2 text-xl font-bold text-white drop-shadow-[0_2px_8px_#06B6D4aa] sm:text-2xl">
                     {tab === "bachelor" ? details.degree : details.title}
                   </h4>
                   <div className="flex items-center space-x-2 mb-4">
                     <School className="w-5 h-5" style={{ color: details.color }} />
-                    <span className="text-lg text-blue-100">
-                      {tab === "bachelor" ? details.school : details.institution}
+                    <span className="text-base text-blue-100 sm:text-lg">
+                      {tab === "bachelor" ? details.school || details.institution : details.institution}
                     </span>
                   </div>
                   {tab === "diploma" && (
@@ -215,7 +216,7 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
                       <span className="text-sm text-cyan-200">{details.specialization}</span>
                     </div>
                   )}
-                  <div className="grid grid-cols-2 gap-4 mt-4">
+                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {details.details.map((detail) => {
                       const DetailIcon = detail.icon
                       return (
@@ -232,7 +233,7 @@ export function AnimatedEducation({ educationData }: AnimatedEducationProps) {
                 </motion.div>
                 {/* Courses */}
                 <motion.div
-                  className="bg-gradient-to-br from-[#232b4d]/60 to-[#1e2340]/60 rounded-xl p-6 border border-cyan-400/20 shadow-xl relative"
+                  className="relative rounded-xl border border-cyan-400/20 bg-gradient-to-br from-[#232b4d]/60 to-[#1e2340]/60 p-5 shadow-xl sm:p-6"
                   initial={{ boxShadow: "0 0 0 #000" }}
                   animate={{
                     boxShadow: "0 2px 24px 0 #06B6D4aa",

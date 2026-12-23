@@ -61,17 +61,17 @@ export function FluidContact({ personalData }: FluidContactProps) {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 py-16 px-4 lg:px-6">
+      <div className="relative z-10 px-3 py-12 sm:px-4 sm:py-16 lg:px-6">
         <div className="max-w-6xl mx-auto">
           {/* Section Title */}
           <motion.div
-            className="text-center mb-16"
+            className="mb-10 text-center sm:mb-16"
             initial={{ opacity: 0, y: 50 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <h2
-                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
+                className="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl lg:text-6xl"
                 style={{
                 background: "linear-gradient(45deg, #fff, #b7e0ff, #7f7fff, #ffb7e0)",
                 backgroundClip: "text",
@@ -97,15 +97,15 @@ export function FluidContact({ personalData }: FluidContactProps) {
           </motion.div>
 
           {/* Main Contact Content */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left Column - Contact Info & Actions */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.05 }}
             >
               <div
-                className="rounded-2xl p-8 backdrop-blur-sm border"
+                className="rounded-2xl border p-5 backdrop-blur-sm sm:p-8"
                 style={{
                   background: "rgba(26, 26, 46, 0.7)",
                   border: "1px solid rgba(26, 26, 46, 0.4)",
@@ -123,7 +123,7 @@ export function FluidContact({ personalData }: FluidContactProps) {
                     whileHover={{ scale: 1.02, backgroundColor: "rgba(26, 26, 46, 0.3)" }}
                   >
                     <Mail className="w-5 h-5 text-slate-400" />
-                    <span className="text-gray-300">{personalData.email}</span>
+                    <span className="break-all text-sm text-gray-300 sm:text-base">{personalData.email}</span>
                   </motion.div>
                   <motion.div
                     className="flex items-center space-x-3 p-3 rounded-lg"
@@ -176,14 +176,14 @@ export function FluidContact({ personalData }: FluidContactProps) {
 
             {/* Right Column - Social Links & Availability */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
-              className="space-y-8"
+              className="space-y-6 sm:space-y-8"
             >
               {/* Social Links */}
               <div
-                className="rounded-2xl p-8 backdrop-blur-sm border"
+                className="rounded-2xl border p-5 backdrop-blur-sm sm:p-8"
                 style={{
                   background: "rgba(22, 33, 62, 0.7)",
                   border: "1px solid rgba(22, 33, 62, 0.4)",
@@ -224,7 +224,7 @@ export function FluidContact({ personalData }: FluidContactProps) {
 
               {/* Availability Status */}
               <div
-                className="rounded-2xl p-6 backdrop-blur-sm border"
+                className="rounded-2xl border p-5 backdrop-blur-sm sm:p-6"
                 style={{
                   background: "rgba(15, 52, 96, 0.7)",
                   border: "1px solid rgba(15, 52, 96, 0.4)",
@@ -259,12 +259,12 @@ export function FluidContact({ personalData }: FluidContactProps) {
 
           {/* Bottom Quote */}
           <motion.div
-            className="mt-16 text-center"
+            className="mt-10 text-center sm:mt-16"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.4, ease: "easeOut", delay: 0.15 }}
           >
-            <blockquote className="text-lg text-slate-400 italic max-w-2xl mx-auto">
+            <blockquote className="mx-auto max-w-2xl text-base italic text-slate-400 sm:text-lg">
               "Ready to turn ideas into impactful solutions. Let’s connect and explore how we can build something exceptional—together."
             </blockquote>
             <div className="mt-4 text-slate-500">— {personalData.name}</div>

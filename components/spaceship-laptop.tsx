@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { AnimatePresence, motion } from "framer-motion"
 import { Code, Database, Gamepad2, Globe, Palette, Server, Smartphone, X, Zap } from "lucide-react"
 import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 
 // Technology icons mapping
 const techIcons = {
@@ -44,9 +45,72 @@ export function SpaceshipLaptop({ skills }: SpaceshipLaptopProps) {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
   const [showTicTacToe, setShowTicTacToe] = useState(false)
   const [showSnakeGame, setShowSnakeGame] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const skillButtons = (
+    <>
+      {skills.map((skill, index) => {
+        const IconComponent = techIcons[skill.name as keyof typeof techIcons] || Code
+        return (
+          <motion.button
+            key={skill.name}
+            className="flex min-h-[88px] flex-col items-center justify-center rounded-lg border border-purple-500/30 bg-gray-800/50 p-3 transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-900/20 group"
+            onClick={() => setSelectedSkill(skill.name)}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
+            viewport={{ once: true }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <IconComponent className="mb-2 h-7 w-7 text-cyan-400 transition-colors group-hover:text-white" />
+            <span className="text-center text-xs font-medium text-gray-300 transition-colors group-hover:text-white">
+              {skill.name}
+            </span>
+          </motion.button>
+        )
+      })}
+      <motion.button
+        className="flex min-h-[88px] flex-col items-center justify-center rounded-lg border border-pink-500/30 bg-gray-800/50 p-3 transition-all duration-300 hover:border-pink-400/50 hover:bg-pink-900/20 group"
+        onClick={() => setShowTicTacToe(true)}
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, delay: skills.length * 0.05 }}
+        viewport={{ once: true }}
+        whileTap={{ scale: 0.95 }}
+      >
+        <Gamepad2 className="mb-2 h-7 w-7 text-pink-400 transition-colors group-hover:text-white" />
+        <span className="text-center text-xs font-medium text-gray-300 transition-colors group-hover:text-white">
+          Tic Tac Toe
+        </span>
+      </motion.button>
+      <motion.button
+        className="flex min-h-[88px] flex-col items-center justify-center rounded-lg border border-green-500/30 bg-gray-800/50 p-3 transition-all duration-300 hover:border-green-400/50 hover:bg-green-900/20 group"
+        onClick={() => setShowSnakeGame(true)}
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, delay: (skills.length + 1) * 0.05 }}
+        viewport={{ once: true }}
+        whileTap={{ scale: 0.95 }}
+      >
+        <div className="mb-2 flex h-7 w-7 items-center justify-center text-green-400 transition-colors group-hover:text-white">
+          🐍
+        </div>
+        <span className="text-center text-xs font-medium text-gray-300 transition-colors group-hover:text-white">
+          Snake Game
+        </span>
+      </motion.button>
+    </>
+  )
 
   return (
-    <div className="w-full h-[600px] relative overflow-hidden">
+    <>
+      <div className="grid grid-cols-2 gap-3 lg:hidden">{skillButtons}</div>
+
+      <div className="relative hidden h-[600px] w-full overflow-hidden lg:block">
       {/* Centered Laptop Container */}
       <div
         className="absolute left-1/2 top-1/2"
@@ -408,7 +472,115 @@ export function SpaceshipLaptop({ skills }: SpaceshipLaptopProps) {
           </div>
         </motion.div>
       </div>
-    </div>
+      </div>
+
+      {mounted &&
+        createPortal(
+          <>
+            <AnimatePresence>
+              {selectedSkill && (
+                <motion.div
+                  className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 lg:hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setSelectedSkill(null)}
+                >
+                  <motion.div
+                    className="w-full max-w-lg rounded-lg border border-cyan-400/50 bg-gray-900 p-5 shadow-2xl"
+                    initial={{ scale: 0.95, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.95, opacity: 0 }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <h3 className="text-xl font-bold text-white">{selectedSkill}</h3>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setSelectedSkill(null)}
+                        className="text-gray-400 hover:text-white"
+                      >
+                        <X className="h-5 w-5" />
+                      </Button>
+                    </div>
+                    <p className="text-sm leading-relaxed text-gray-300 sm:text-base">
+                      {skillDescriptions[selectedSkill as keyof typeof skillDescriptions]}
+                    </p>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {showTicTacToe && (
+                <motion.div
+                  className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 lg:hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setShowTicTacToe(false)}
+                >
+                  <motion.div
+                    className="w-full max-w-md rounded-lg border border-pink-400/50 bg-gray-900 p-5"
+                    initial={{ scale: 0.95, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.95, opacity: 0 }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="mb-4 flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-white">Tic Tac Toe</h3>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowTicTacToe(false)}
+                        className="text-gray-400 hover:text-white"
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <TicTacToeGame />
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {showSnakeGame && (
+                <motion.div
+                  className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-black/70 p-4 lg:hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setShowSnakeGame(false)}
+                >
+                  <motion.div
+                    className="my-4 w-full max-w-lg rounded-lg border border-green-400/50 bg-gray-900 p-4 sm:p-6"
+                    initial={{ scale: 0.95, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.95, opacity: 0 }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="mb-4 flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-white">🐍 Snake Game</h3>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowSnakeGame(false)}
+                        className="text-gray-400 hover:text-white"
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <SnakeGame />
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>,
+          document.body,
+        )}
+    </>
   )
 }
 
@@ -466,7 +638,7 @@ function TicTacToeGame() {
         {board.map((square, index) => (
           <motion.button
             key={index}
-            className="w-16 h-16 bg-gray-800 border border-cyan-400/30 rounded-lg flex items-center justify-center text-2xl font-bold text-white hover:bg-gray-700 transition-colors"
+            className="flex h-14 w-14 items-center justify-center rounded-lg border border-cyan-400/30 bg-gray-800 text-2xl font-bold text-white transition-colors hover:bg-gray-700 sm:h-16 sm:w-16"
             onClick={() => handleClick(index)}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -599,8 +771,9 @@ function SnakeGame() {
         className="grid gap-0 mx-auto mb-4 bg-gray-800 border border-green-400/30 rounded-lg p-2"
         style={{
           gridTemplateColumns: `repeat(${BOARD_SIZE}, 1fr)`,
-          width: "300px",
-          height: "300px",
+          width: "min(300px, 100%)",
+          height: "auto",
+          aspectRatio: "1",
         }}
       >
         {Array.from({ length: BOARD_SIZE * BOARD_SIZE }).map((_, index) => {

@@ -116,7 +116,7 @@ export function IntroAnimation({ onComplete }: IntroAnimationProps) {
 
       {/* Main Animation Container */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="relative w-full h-full">
+        <div className="relative h-full w-full origin-center scale-[0.52] sm:scale-75 md:scale-100">
           {/* Technology Icons */}
           {techIcons.map((tech, index) => {
             const IconComponent = tech.icon
@@ -331,7 +331,7 @@ export function IntroAnimation({ onComplete }: IntroAnimationProps) {
 
           {/* Loading Progress */}
           <motion.div
-            className="absolute bottom-20 left-1/2 transform -translate-x-1/2 w-64"
+            className="absolute bottom-10 left-1/2 w-[min(16rem,80vw)] -translate-x-1/2 sm:bottom-20"
             initial={{ opacity: 0 }}
             animate={{ opacity: stage < 3 ? 1 : 0 }}
           >
